@@ -1,0 +1,18 @@
+{
+  "name": "2d-shooter-online",
+  "version": "1.0.0",
+  "description": "Online 2D shooter with 2-4 players",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.16.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}

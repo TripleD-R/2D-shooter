@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2D Shooter Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Экран входа -->
+  <div id="loginScreen" class="screen">
+    <div class="login-container">
+      <h1>🎮 2D Shooter</h1>
+      <p>Онлайн-шутер для 2-4 игроков</p>
+      <input type="text" id="playerName" placeholder="Введите ваше имя" maxlength="20" autocomplete="off">
+      <button id="joinBtn" class="btn btn-primary">Войти в лобби</button>
+      <div id="error" class="error"></div>
+    </div>
+  </div>
+
+  <!-- Лобби -->
+  <div id="lobbyScreen" class="screen hidden">
+    <div class="lobby-container">
+      <h1>🏠 Лобби</h1>
+      <div id="playerList" class="player-list"></div>
+      <div class="lobby-actions">
+        <button id="startVoteBtn" class="btn btn-success">🗳️ Голосовать за начало</button>
+        <div id="voteStatus" class="vote-status"></div>
+      </div>
+      <p class="info">Минимум 2 игрока для начала игры</p>
+    </div>
+  </div>
+
+  <!-- Игровой экран -->
+  <div id="gameScreen" class="screen hidden">
+    <div class="game-header">
+      <div id="scoreBoard" class="score-board"></div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+    <div id="voteNotification" class="vote-notification hidden">
+      <p>Все готовы! Раунд начинается...</p>
+    </div>
+  </div>
+
+  <!-- Победный экран -->
+  <div id="winnerScreen" class="screen hidden">
+    <div class="winner-container">
+      <h1>🏆 Победа!</h1>
+      <div id="winnerInfo" class="winner-info"></div>
+      <div id="finalScores" class="final-scores"></div>
+      <div class="winner-actions">
+        <button id="newGameBtn" class="btn btn-primary">🎮 Новая игра</button>
+        <div id="newGameVoteStatus" class="vote-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

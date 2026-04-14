@@ -1,0 +1,314 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.screen {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Экран входа */
+.login-container {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.login-container h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.login-container p {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.login-container input:focus {
+  border-color: #667eea;
+}
+
+.btn {
+  padding: 15px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  width: 100%;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+}
+
+.error {
+  color: #e74c3c;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+/* Лобби */
+.lobby-container {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+}
+
+.lobby-container h1 {
+  font-size: 2em;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.player-list {
+  margin-bottom: 30px;
+}
+
+.player-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 10px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+.player-item:hover {
+  background: #e9ecef;
+}
+
+.player-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  margin-right: 15px;
+}
+
+.player-name {
+  font-weight: bold;
+  flex: 1;
+}
+
+.lobby-actions {
+  margin-bottom: 20px;
+}
+
+.vote-status {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #666;
+}
+
+.info {
+  color: #999;
+  font-size: 14px;
+}
+
+/* Игровой экран */
+.game-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 20px;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 10;
+}
+
+.score-board {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.score-item {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+}
+
+.score-item .lives {
+  color: #ff6b6b;
+}
+
+.score-item .score {
+  color: #ffd93d;
+  margin-left: 10px;
+}
+
+.score-item .crown {
+  color: #ffd700;
+  margin-left: 5px;
+}
+
+#gameCanvas {
+  background: #2c3e50;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.vote-notification {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 20px 40px;
+  border-radius: 15px;
+  font-size: 1.5em;
+  font-weight: bold;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Победный экран */
+.winner-container {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  width: 90%;
+  text-align: center;
+}
+
+.winner-container h1 {
+  font-size: 2.5em;
+  margin-bottom: 30px;
+  color: #ffd700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.winner-info {
+  margin-bottom: 30px;
+}
+
+.winner-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 3em;
+  font-weight: bold;
+  margin: 0 auto 20px;
+  box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+}
+
+.winner-name {
+  font-size: 2em;
+  font-weight: bold;
+  color: #333;
+}
+
+.final-scores {
+  margin-bottom: 30px;
+}
+
+.final-score-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 10px;
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+.final-score-item.winner {
+  background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+  color: white;
+}
+
+.final-score-item .rank {
+  font-size: 1.5em;
+  margin-right: 15px;
+}
+
+.final-score-item .name {
+  flex: 1;
+  font-weight: bold;
+}
+
+.final-score-item .final-score {
+  font-size: 1.2em;
+  color: #666;
+}
+
+.final-score-item.winner .final-score {
+  color: white;
+}
+
+.winner-actions {
+  margin-top: 30px;
+}
