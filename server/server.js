@@ -3,10 +3,30 @@ const http = require('http');
 const WebSocket = require('ws');
 const { v4: uuidv4 } = require('uuid');
 const path = require('path');
+const cors = require('cors');
 
 const app = express();
 const server = http.createServer(app);
-const wss = new WebSocket.Server({ server });
+
+// Настройка CORS для Render
+app.use(cors({
+  origin: ['https://twod-shooter-oq51.onrender.com', 'http://localhost:3000'],
+  methods: ['GET', 'POST'],
+  credentials: true
+}));
+
+// Настройка WebSocket сервера
+const wss = new WebSocket.Server({
+  server,
+  perMessageDeflate: false,
+  clientTracking: true
+});
+
+// IP-диапазоны Render для доверенных прокси
+const RENDER_IP_RANGES = [
+  '74.220.51.0/24',
+  '74.220.59.0/24'
+];
 
 app.use(express.static(path.join(__dirname, '../client')));
 

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: twod-shooter
+    env: node
+    buildCommand: cd game && npm install
+    startCommand: cd game && node server/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000

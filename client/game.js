@@ -44,8 +44,8 @@ canvas.height = state.canvasHeight;
 function connect() {
   state.playerName = playerNameInput.value.trim() || 'Игрок';
   
-  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  const wsUrl = `${protocol}//${window.location.host}`;
+  // Определяем URL для WebSocket
+  const wsUrl = window.location.origin.replace('http', 'ws');
   
   state.ws = new WebSocket(wsUrl);
   
