@@ -8,7 +8,7 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 .screen {
@@ -54,10 +54,16 @@ body {
   margin-bottom: 20px;
   outline: none;
   transition: border-color 0.3s;
+  cursor: text;
 }
 
 .login-container input:focus {
   border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.login-container input::placeholder {
+  color: #999;
 }
 
 .btn {
@@ -166,13 +172,13 @@ body {
 
 /* Игровой экран */
 .game-header {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
   padding: 10px 20px;
-  background: rgba(0, 0, 0, 0.7);
-  z-index: 10;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 100;
 }
 
 .score-board {
@@ -188,6 +194,7 @@ body {
   border-radius: 10px;
   color: white;
   font-weight: bold;
+  font-size: 14px;
 }
 
 .score-item .lives {
@@ -204,10 +211,22 @@ body {
   margin-left: 5px;
 }
 
+#gameScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 70px;
+  overflow: auto;
+}
+
 #gameCanvas {
   background: #2c3e50;
   border-radius: 10px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  display: block;
+  margin: 0 auto;
+  image-rendering: pixelated;
 }
 
 .vote-notification {

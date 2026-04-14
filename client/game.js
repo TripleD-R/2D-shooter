@@ -11,12 +11,17 @@ const state = {
   mouse: { x: 0, y: 0 },
   canvasWidth: 1200,
   canvasHeight: 800,
+  scale: 1,
+  offsetX: 0,
+  offsetY: 0,
   colors: [
     '#ff6b6b',
     '#4ecdc4',
     '#45b7d1',
     '#f9ca24'
-  ]
+  ],
+  moveInterval: null,
+  lastMoveTime: 0
 };
 
 // DOM элементы
@@ -37,8 +42,25 @@ const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
 // Установка размеров canvas
-canvas.width = state.canvasWidth;
-canvas.height = state.canvasHeight;
+function resizeCanvas() {
+  const maxWidth = window.innerWidth - 20;
+  const maxHeight = window.innerHeight - 80;
+  
+  const scaleX = maxWidth / state.canvasWidth;
+  const scaleY = maxHeight / state.canvasHeight;
+  state.scale = Math.min(scaleX, scaleY, 1);
+  
+  canvas.width = state.canvasWidth;
+  canvas.height = state.canvasHeight;
+  canvas.style.width = (state.canvasWidth * state.scale) + 'px';
+  canvas.style.height = (state.canvasHeight * state.scale) + 'px';
+  
+  state.offsetX = (window.innerWidth - state.canvasWidth * state.scale) / 2;
+  state.offsetY = 80 + (maxHeight - state.canvasHeight * state.scale) / 2;
+}
+
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
 
 // Подключение к серверу
 function connect() {
@@ -240,15 +262,25 @@ function updateScoreBoard() {
 
 // Игровой цикл
 function startGameLoop() {
-  function gameLoop() {
+  // Отправка движения с фиксированной скоростью (10 раз в секунду)
+  if (state.moveInterval) {
+    clearInterval(state.moveInterval);
+  }
+  
+  state.moveInterval = setInterval(() => {
     if (!state.gameStarted) return;
     
-    // Отправка движения
     let dx = 0, dy = 0;
     if (state.keys['KeyW'] || state.keys['ArrowUp']) dy = -1;
     if (state.keys['KeyS'] || state.keys['ArrowDown']) dy = 1;
     if (state.keys['KeyA'] || state.keys['ArrowLeft']) dx = -1;
     if (state.keys['KeyD'] || state.keys['ArrowRight']) dx = 1;
+    
+    // Нормализация диагонального движения
+    if (dx !== 0 && dy !== 0) {
+      dx *= 0.707;
+      dy *= 0.707;
+    }
     
     if (dx !== 0 || dy !== 0) {
       state.ws.send(JSON.stringify({
@@ -257,6 +289,10 @@ function startGameLoop() {
         dy: dy
       }));
     }
+  }, 100); // 10 раз в секунду
+  
+  function gameLoop() {
+    if (!state.gameStarted) return;
     
     // Отправка позиции курсора
     state.ws.send(JSON.stringify({
@@ -376,18 +412,36 @@ function render() {
 
 // Обработка ввода
 document.addEventListener('keydown', (e) => {
-  state.keys[e.code] = true;
-  e.preventDefault();
+  // Игнорируем F11, F5, и другие системные клавиши
+  if (e.key === 'F11' || e.key === 'F5' || e.key === 'F12') {
+    return;
+  }
+  
+  // Только если игра запущена
+  if (state.gameStarted) {
+    state.keys[e.code] = true;
+    e.preventDefault();
+  }
 });
 
 document.addEventListener('keyup', (e) => {
+  if (e.key === 'F11' || e.key === 'F5' || e.key === 'F12') {
+    return;
+  }
+  
   state.keys[e.code] = false;
+});
+
+// Фокус на поле ввода имени при загрузке
+window.addEventListener('load', () => {
+  playerNameInput.focus();
 });
 
 canvas.addEventListener('mousemove', (e) => {
   const rect = canvas.getBoundingClientRect();
-  state.mouse.x = e.clientX - rect.left;
-  state.mouse.y = e.clientY - rect.top;
+  // Преобразование координат мыши к игровым координатам
+  state.mouse.x = (e.clientX - rect.left) / state.scale;
+  state.mouse.y = (e.clientY - rect.top) / state.scale;
 });
 
 canvas.addEventListener('mousedown', (e) => {
